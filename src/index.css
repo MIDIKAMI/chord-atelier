@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #171426;
+  --color-surface: #211c32;
+  --color-panel: #30264c;
+  --color-line: #3d3360;
+  --color-accent: #7352b5;
+  --color-glow: #b9a3ff;
+  --color-text: #e8e0ff;
+  --color-sub: #a69cbf;
+  --color-ok: #4fd1a5;
+  --color-bad: #ff6b81;
+  --color-warn: #ffc65c;
+  --color-fn-t: #6aa8ff;
+  --color-fn-sd: #ffc65c;
+  --color-fn-d: #ff6b81;
+  --color-fn-c: #c38bff;
+  --font-sans: "IBM Plex Sans KR", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+:root { color-scheme: dark; }
+html, body, #root { height: 100%; }
+body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); font-size: 15px; -webkit-font-smoothing: antialiased; }
+* { min-width: 0; }
+button, select, input, textarea { font: inherit; color: inherit; }
+::selection { background: #7352b580; }
+:focus-visible { outline: 2px solid var(--color-glow); outline-offset: 2px; }
+.scroll-thin::-webkit-scrollbar { height: 8px; width: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #3d3360; border-radius: 4px; }
+
+@utility btn { @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-1.5 text-sm text-text transition hover:border-glow/60 hover:bg-panel disabled:opacity-40 disabled:pointer-events-none min-h-9; }
+@utility btn-accent { @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-accent bg-accent px-3 py-1.5 text-sm text-white transition hover:bg-accent/85 disabled:opacity-40 disabled:pointer-events-none min-h-9; }
+@utility btn-ghost { @apply inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm text-sub hover:bg-panel hover:text-text disabled:opacity-40 min-h-8; }
+@utility chip { @apply inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs text-sub; }
+@utility card { @apply rounded-xl border border-line bg-surface; }
+@utility field { @apply rounded-lg border border-line bg-bg px-2.5 py-1.5 text-sm outline-none focus:border-glow min-h-9; }
+@utility label { @apply text-xs font-medium text-sub; }
+@utility h1 { @apply text-2xl font-bold tracking-tight; }
+@utility h2 { @apply text-lg font-semibold; }
+@utility prose-ko { @apply leading-7; & p { @apply my-2; } & ul { @apply my-2 list-disc pl-5; } & strong { @apply text-glow font-semibold; } }
+@utility conf-high { @apply text-ok; }
+@utility conf-medium { @apply text-warn; }
+@utility conf-low { @apply text-bad; }
